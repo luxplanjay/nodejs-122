@@ -1,18 +1,24 @@
-# Заняття 2 - Знайомство з Express
+# Заняття 3 - Бази даних
 
-- Фреймворк Express
-- Створення простого сервера з Express
-- Роутинг в Express
-- Параметри маршруту `req.params`
-- Параметри запиту `req.query`
-- Що таке middleware та стек middleware
-- Оголошення middleware функції `(req, res, next)`
-- Middleware для неіснуючих маршрутів
-- Middleware обробки помилок з `(err, req, res, next)`
-- Middleware із бібліотек:
-  - Обробка JSON з `express.json()`
-  - [cors](https://www.npmjs.com/package/cors)
-  - [helmet](https://www.npmjs.com/package/helmet)
-- Змінні оточення
-  - [dotenv](https://www.npmjs.com/package/dotenv)
-  - Прод та дев повідомлення в error middleware
+- Що таке бази даних?
+  - MongoDB та MongoDB Atlas
+  - MongoDB Compass
+  - Mongoose
+  - Підключення до бази даних з `mongoose.connect`
+- Модель даних
+  - Документ
+  - Поле
+  - Ідентифікатор
+  - Колекція
+- Mongoose-схема
+  - name - string, required
+  - age - number, required
+  - onDuty - boolean, default false
+  - avgMark - number, required
+  - gender - string, enum: ["male", "female", "other"], required
+- Взаємодія з базою даних: `Model.find` та `Model.findById`
+- Організація коду
+  - Middleware
+  - Роутингу
+  - Контролерів
+- Обробка помилок
