@@ -1,15 +1,10 @@
-# Заняття 4 - CRUD
+# Заняття 5 - Валідація
 
-- Тіло HTTP-запиту
-- Обробка POST запиту з `Model.create`
-- Обробка DELETE запиту з `Model.findOneAndDelete`
-- Обробка PATCH запиту з `Model.findOneAndUpdate`
-
-<!-- PATCH - якщо ресурс існує, оновити його, в іншому випадку повернути 404 -->
-<!-- PUT - якщо ресурс існує, оновити його, в іншому випадку, створити ресурс -->
-
-<!-- PATCH /students/:studentId Body -->
-
-<!-- PUT /students/:studentId Body -->
-
-<!-- PUT = PATCH+POST -->
+- Бібліотека валідації `celebrate`
+- Організація файлів `src/validations`
+- Схеми валідації з `Joi` та `Segments`
+- Middlware валідації у маршрутах
+- Middleware `errors` для обробки помилок
+- Валідація ідентифікатора MongoDB
+  - Хелпер `isValidObjectId`
+  - Валідатор `custom`
