@@ -9,13 +9,14 @@ import {
 } from '../controllers/studentsController.js';
 import {
   createStudentSchema,
+  getStudentsSchema,
   studentIdSchema,
   updateStudentSchema,
 } from '../validations/studentsValidation.js';
 
 const router = Router();
 
-router.get('/students', getStudents);
+router.get('/students', celebrate(getStudentsSchema), getStudents);
 router.get('/students/:studentId', celebrate(studentIdSchema), getStudentById);
 router.post('/students', celebrate(createStudentSchema), createStudent);
 router.delete(

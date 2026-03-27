@@ -1,10 +1,49 @@
 import createHttpError from 'http-errors';
 import { Student } from '../models/student.js';
 
+// GET /students?page=1&perPage=10&minAge=5&search=
 export const getStudents = async (req, res) => {
-  const students = await Student.find();
+  const { page = 1, perPage = 5, minAge, gender, search } = req.query;
+  const skip = (page - 1) * perPage;
 
-  res.status(200).json(students);
+  const studentsQuery = Student.find();
+
+  if (search) {
+    studentsQuery.where({
+      name: { $regex: search, $options: 'i' },
+    });
+
+    // studentsQuery.where({
+    //   $text: { $search: search },
+    // });
+
+    // Abel Gibson-Jakubowski
+    // Abel Gibson Jakubowski
+    // bel
+    // gib
+    // ubow
+  }
+  if (minAge) {
+    studentsQuery.where('age').gte(minAge);
+  }
+  if (gender) {
+    studentsQuery.where('gender').equals(gender);
+  }
+
+  const [totalStudents, students] = await Promise.all([
+    studentsQuery.clone().countDocuments(),
+    studentsQuery.skip(skip).limit(perPage),
+  ]);
+
+  const totalPages = Math.ceil(totalStudents / perPage);
+
+  res.status(200).json({
+    page,
+    perPage,
+    totalStudents,
+    totalPages,
+    students,
+  });
 };
 
 export const getStudentById = async (req, res) => {
