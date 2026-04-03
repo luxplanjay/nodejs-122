@@ -2,6 +2,11 @@ import { Schema, model } from 'mongoose';
 
 const studentSchema = new Schema(
   {
+    userId: {
+      type: Schema.Types.ObjectId,
+      ref: 'User',
+      required: true,
+    },
     name: {
       type: String,
       required: true,
